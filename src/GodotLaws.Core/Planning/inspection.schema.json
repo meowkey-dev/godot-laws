@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Godot Laws coverage inspection v1",
+  "description": "Ready means setup and declared case accounting completed. No laws executed; never a verification pass. InspectionRenderer additionally validates count arithmetic, depth, scope, budgets and diagnostics.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "status",
+    "scope",
+    "coverageFingerprint",
+    "laws",
+    "requiredCases",
+    "limits",
+    "diagnostics",
+    "lawsExecuted",
+    "exceedsTotalCases"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "kind": {
+      "const": "coverageInspection"
+    },
+    "status": {
+      "enum": [
+        "ready",
+        "error",
+        "incomplete"
+      ]
+    },
+    "scope": {
+      "$ref": "#/$defs/scope"
+    },
+    "coverageFingerprint": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "laws": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/law"
+      }
+    },
+    "requiredCases": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 9223372036854775807
+    },
+    "limits": {
+      "$ref": "#/$defs/limits"
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      }
+    },
+    "lawsExecuted": {
+      "const": false
+    },
+    "exceedsTotalCases": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "selectedIdentifiers",
+        "caseId"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "suite",
+            "laws"
+          ]
+        },
+        "selectedIdentifiers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "caseId": {
+          "type": "null"
+        }
+      }
+    },
+    "domain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "count"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "severity",
+        "lawId"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": [
+            "information",
+            "warning",
+            "error"
+          ]
+        },
+        "lawId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "law": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lawId",
+        "name",
+        "kind",
+        "domains",
+        "declaredTraceDepth",
+        "effectiveTraceDepth",
+        "requiredCases",
+        "depthLimitedCases",
+        "exceedsCasesPerLaw"
+      ],
+      "properties": {
+        "lawId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "finite",
+            "trace"
+          ]
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/domain"
+          }
+        },
+        "declaredTraceDepth": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "effectiveTraceDepth": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "requiredCases": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "depthLimitedCases": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 9223372036854775807
+        },
+        "exceedsCasesPerLaw": {
+          "type": "boolean"
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "totalCases",
+        "casesPerLaw",
+        "valuesPerDomain",
+        "formattedCounterexampleCharacters",
+        "objectGraphDepth",
+        "collectionElements",
+        "canonicalValueCharacters",
+        "traceDepth",
+        "wallClockDuration",
+        "cleanupGracePeriod"
+      ],
+      "properties": {
+        "totalCases": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "casesPerLaw": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "valuesPerDomain": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "formattedCounterexampleCharacters": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "objectGraphDepth": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "collectionElements": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "canonicalValueCharacters": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "traceDepth": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wallClockDuration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cleanupGracePeriod": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

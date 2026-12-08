@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://godot-laws.dev/schemas/report-v1.json",
+  "title": "Godot Laws verification report v1",
+  "type": "object",
+  "required": ["schemaVersion", "toolVersion", "scope", "outcome", "startedAt", "duration", "lawAssembly", "gameDependencies", "coverageFingerprint", "laws", "coverage", "diagnostics"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "toolVersion": { "type": "string", "minLength": 1 },
+    "scope": { "$ref": "#/$defs/scope" },
+    "outcome": { "$ref": "#/$defs/outcome" },
+    "startedAt": { "type": "string", "format": "date-time" },
+    "duration": { "type": "string" },
+    "lawAssembly": { "anyOf": [{ "$ref": "#/$defs/assembly" }, { "type": "null" }] },
+    "gameDependencies": { "type": "array", "items": { "$ref": "#/$defs/assembly" } },
+    "coverageFingerprint": { "type": ["string", "null"] },
+    "laws": { "type": "array", "items": { "$ref": "#/$defs/law" } },
+    "coverage": { "$ref": "#/$defs/coverage" },
+    "diagnostics": { "type": "array", "items": { "$ref": "#/$defs/diagnostic" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "outcome": { "enum": ["passed", "failed", "incomplete", "error"] },
+    "scope": {
+      "type": "object",
+      "required": ["kind", "selectedIdentifiers", "caseId"],
+      "properties": {
+        "kind": { "enum": ["suite", "laws", "case"] },
+        "selectedIdentifiers": { "type": "array", "items": { "type": "string" } },
+        "caseId": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["checkedCases", "requiredCases", "selectedScopeExhausted", "fullSuiteExhausted"],
+      "properties": {
+        "checkedCases": { "type": "integer", "minimum": 0 },
+        "requiredCases": { "type": ["integer", "null"], "minimum": 0 },
+        "selectedScopeExhausted": { "type": "boolean" },
+        "fullSuiteExhausted": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "assembly": {
+      "type": "object",
+      "required": ["name", "sha256"],
+      "properties": { "name": { "type": "string" }, "sha256": { "type": "string" } },
+      "additionalProperties": false
+    },
+    "diagnostic": {
+      "type": "object",
+      "required": ["code", "message", "severity", "lawId"],
+      "properties": {
+        "code": { "type": "string" }, "message": { "type": "string" },
+        "severity": { "enum": ["information", "warning", "error"] },
+        "lawId": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "value": {
+      "type": "object",
+      "required": ["typeName", "display", "truncated"],
+      "properties": {
+        "typeName": { "type": "string" }, "display": { "type": "string" }, "truncated": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "parameter": {
+      "type": "object",
+      "required": ["name", "value"],
+      "properties": { "name": { "type": "string" }, "value": { "$ref": "#/$defs/value" } },
+      "additionalProperties": false
+    },
+    "address": {
+      "type": "object",
+      "required": ["version", "lawId", "coverageFingerprint", "parameterIndices", "actionIndices"],
+      "properties": {
+        "version": { "const": 1 }, "lawId": { "type": "string" },
+        "coverageFingerprint": { "type": ["string", "null"] },
+        "parameterIndices": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+        "actionIndices": { "type": "array", "items": { "type": "integer", "minimum": 0 } }
+      },
+      "additionalProperties": false
+    },
+    "exception": {
+      "type": "object",
+      "required": ["typeName", "message", "stackTrace"],
+      "properties": {
+        "typeName": { "type": "string" }, "message": { "type": "string" },
+        "stackTrace": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "counterexample": {
+      "type": "object",
+      "required": ["address", "stableCaseId", "reproductionCommand", "parameters", "actions", "exception", "displayTruncated"],
+      "properties": {
+        "address": { "$ref": "#/$defs/address" },
+        "stableCaseId": { "type": ["string", "null"] },
+        "reproductionCommand": { "type": ["string", "null"] },
+        "parameters": { "type": "array", "items": { "$ref": "#/$defs/parameter" } },
+        "actions": { "type": "array", "items": { "$ref": "#/$defs/value" } },
+        "exception": { "anyOf": [{ "$ref": "#/$defs/exception" }, { "type": "null" }] },
+        "displayTruncated": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": ["file", "line", "column"],
+      "properties": {
+        "file": { "type": "string" }, "line": { "type": "integer", "minimum": 1 },
+        "column": { "type": ["integer", "null"], "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "law": {
+      "type": "object",
+      "required": ["lawId", "displayName", "outcome", "coverage", "diagnostics", "counterexample", "source", "declaredTraceDepth", "executionTraceDepthLimit"],
+      "properties": {
+        "lawId": { "type": "string" }, "displayName": { "type": "string" },
+        "outcome": { "$ref": "#/$defs/outcome" }, "coverage": { "$ref": "#/$defs/coverage" },
+        "diagnostics": { "type": "array", "items": { "$ref": "#/$defs/diagnostic" } },
+        "counterexample": { "anyOf": [{ "$ref": "#/$defs/counterexample" }, { "type": "null" }] },
+        "source": { "anyOf": [{ "$ref": "#/$defs/source" }, { "type": "null" }] },
+        "declaredTraceDepth": { "type": ["integer", "null"], "minimum": 0 },
+        "executionTraceDepthLimit": { "type": ["integer", "null"], "minimum": 0 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

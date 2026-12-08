@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../GodotLaws.Core/GodotLaws.Core.csproj" /></ItemGroup>
+  <ItemGroup>
+    <None Include="../../samples/Combat/Game.Core/*.cs" Link="Templates/Combat/Game.Core/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/Combat/Game.Laws/*.cs" Link="Templates/Combat/Game.Laws/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../samples/Combat/Game.Tests/*.cs" Link="Templates/Combat/Game.Tests/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../addons/godot_laws/**/*" Link="Templates/addons/godot_laws/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

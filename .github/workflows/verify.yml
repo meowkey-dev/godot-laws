@@ -1,0 +1,24 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.x'
+      - run: dotnet test GodotLaws.sln --configuration Release
+      - run: python scripts/acceptance.py
+      - run: python scripts/package_release.py
+      - run: python -m zipfile -e dist/godot-laws-0.1.0-preview.1.zip dist/extracted
+      - run: python dist/extracted/scripts/release_smoke.py --tool dist/extracted

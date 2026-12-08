@@ -1,0 +1,5 @@
+{
+  "lawProject": "Game.Laws/Game.Laws.csproj",
+  "buildConfiguration": "Release",
+  "limits": { "traceDepth": 12 }
+}

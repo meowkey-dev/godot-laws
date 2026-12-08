@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+TestResults/
+.result
+result
+**/.godot/
+**/.godot-laws/tool/
+**/__pycache__/
+dist/
+*.zip
+*.tar.gz

@@ -1,0 +1,23 @@
+name: Package
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet test GodotLaws.sln -c Release
+      - run: python3 scripts/acceptance.py
+      - run: python3 scripts/package_release.py
+      - run: python3 -m zipfile -e dist/godot-laws-0.1.0-preview.1.zip dist/extracted
+      - run: python3 dist/extracted/scripts/release_smoke.py --tool dist/extracted
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-bundle
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS
